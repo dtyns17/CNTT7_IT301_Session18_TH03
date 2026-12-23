@@ -21,13 +21,10 @@ def sort_shows(shows, criterion):
     criterion = check_criterion(criterion)
 
     if criterion == "1":
-        # Giờ tăng dần, sau đó phòng tăng dần.
         return sorted(shows, key=lambda show: (show[2], show[3]))
     if criterion == "2":
-        # Chỉ đảo chiều số ghế bằng dấu âm; giờ và phòng vẫn tăng dần.
         return sorted(shows, key=lambda show: (-show[4], show[2], show[3]))
 
-    # Tên phim A-Z, cùng phim thì giờ tăng dần.
     return sorted(shows, key=lambda show: (show[1].casefold(), show[2]))
 
 
@@ -48,7 +45,6 @@ def book(shows, code, seats_text):
         raise ValueError(f"Suất {show[0]} đã hết vé")
 
     try:
-        # Chỉ chấp nhận số nguyên dạng văn bản, không nhận 2.5 hay chuỗi rỗng.
         seats = int(str(seats_text).strip())
     except (TypeError, ValueError):
         raise ValueError(f"Số vé phải từ 1 đến {show[4]}")
